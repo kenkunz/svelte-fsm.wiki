@@ -1,6 +1,4 @@
-# Svelte FSM Documentation
-
-## Creating a state machine object
+# Creating a state machine object
 
 **Svelte FSM** exports a single default function. Import this as `fsm`, `svelteFsm`, or whatever
 seems appropriate in your project.
@@ -13,7 +11,7 @@ valid but completely useless state machine:
 const myFsm = fsm('initial', {});
 ```
 
-## States
+# States
 
 Each **state** is a top-level property of the `states` object. A state's _key_ can be any valid
 object property name (string or Symbol) except the wildcard `'*'` (see [Fallback
@@ -30,7 +28,7 @@ const myFsm = fsm('initial', {
 });
 ```
 
-## Transitions
+# Transitions
 
 As shown in the example above, a simple transition is defined by a key represending an _event_
 that can be invoked on the FSM object, and a value indicating the state to be transitioned to. In
@@ -46,7 +44,7 @@ const myFsm = fsm('initial', {
 });
 ```
 
-## Actions
+# Actions
 
 As already mentioned, states can include methods called _actions_. An action may or may not result
 in a transition. Actions are useful for _side-effects_ (requesting data, modifying context,
@@ -85,7 +83,7 @@ const bucket = fsm('notFull', {
 });
 ```
 
-## Lifecycle Actions
+# Lifecycle Actions
 
 States can also include two special lifecycle actions: `_enter` and `_exit`. These actions are only
 invoked when a transition occurs – `_exit` is invoked first on the state being exited, followed by
@@ -146,14 +144,14 @@ const bucket = fsm('notFull', {
 });
 ```
 
-## Fallback Actions
+# Fallback Actions
 
 Actions may also be defined on a special fallback wildcard state `'*'`. Actions defined on the
 wildcard state will be invoked when no matching property exists on the FSM object's current state.
 This is true for both _normal_ and _lifecycle_ actions. This is useful for defining default
 behavior, which can be overridden within specific states.
 
-## Event invocation
+# Event invocation
 
 Conceptually, invoking an event on an FSM object is _asking it to do something_. The object decides
 _what_ to do based on what state it's in. The most natural syntax for _asking an object to do
@@ -166,7 +164,7 @@ bucket.add(10); // => 'full'
 The resulting state of the object is returned from invocations. In addition, _subscribers_
 are notified if the state changes (see below).
 
-## Action method binding
+# Action method binding
 
 Action methods are called with the `this` keyword bound to the FSM object. This enables you to
 invoke events from within the FSM's action methods, even before the resulting FSM object has been
@@ -189,7 +187,7 @@ expressions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/F
 do not have their own `this` binding. You may use arrow functions as action properties, just don't
 expect `this` to reference the FSM object.
 
-## Debounced invocation
+# Debounced invocation
 
 Events can be invoked with a delay by appending `.debounce` to any invocation. The first argument
 to `debounce` should be the wait time in milliseconds; subsequent arguemnts are forwarded to the
@@ -202,7 +200,7 @@ bucket.add.debounce(2); // => Promise that resolves with 'overflowing'
 executes. Canceled invocations (due to a subsequent `debounce` call) never resolve. Calling
 `debounce(null)` cancels prior invocations without scheduling a new one, and resolves immediately.
 
-## Subscribing to state changes
+# Subscribing to state changes
 
 **Svelte FSM** adheres to Svelte's [store contract](https://svelte.dev/docs#Store_contract). You
 can use this outside of Svelte components by calling `subscribe` with a callback (which returns an
