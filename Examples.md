@@ -13,6 +13,8 @@ simpleSwitch.toggle(); // => 'on'
 simpleSwitch.toggle(); // => 'off'
 ```
 
+Also see a [switch that includes a counter](https://svelte.dev/repl/b43d3c08343e47fcb17c2e47664bbdd2) (demonstrates the `_enter()` action with a side-effect)
+
 # Traffic light using timers
 [View in Svelte REPL](https://svelte.dev/repl/779253dd54b542cba1b35036036375be)
 
