@@ -54,7 +54,8 @@ trafficLight.subscribe(console.log);
 <script>
   import fsm from 'svelte-fsm';
 
-  let value, error;
+  let value = '';
+  let error;
 	
   const form = fsm('entering', {
     entering: {
@@ -69,14 +70,7 @@ trafficLight.subscribe(console.log);
           .catch(this.error);
       },
 
-      success(response) {
-        if (response.status === '200') {
-          return 'completed';
-        } else {
-          error = { code: response.status, message: response.statusText };
-          return 'invalid';
-        }
-      },
+      success: 'completed',
 
       error(err) {
         error = err;
@@ -85,28 +79,26 @@ trafficLight.subscribe(console.log);
     },
 
     invalid: {
-      input() {
-        error = null;
-        return 'entering';
-      }
+      input: 'entering'
     },
 
     completed: {}
   });
-
-  $: disabled = !['entering', 'invalid'].includes($form);
 </script>
 
 <h1>Svelte FSM</h1>
-<h2>Form States</h2>
+<h2>Very Biased Survey</h2>
 
 <form on:submit|preventDefault={form.submit}>
-  <input bind:value {disabled} required="required" on:input={form.input}>
+  <label>
+    What's your favorite web framework?
+    <input bind:value on:input={form.input} />
+  </label>
   <button type="submit" disabled={$form !== 'entering'}>Submit</button>
 </form>
 
 {#if $form === 'completed'}
-  Data submitted!
+  <div>Your response has been recorded!</div>
 {/if}
 
 {#if $form === 'invalid'}
