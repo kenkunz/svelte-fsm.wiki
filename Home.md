@@ -157,13 +157,14 @@ behavior, which can be overridden within specific states.
 Conceptually, invoking an event on an FSM object is _asking it to do something_. The object decides
 _what_ to do based on what state it's in. The most natural syntax for _asking an object to do
 something_ is simply a method call. Event invocations can include arguments, which are passed
-to matching actions.
+to matching actions (and also also _forwarded_ to [Lifecycle Actions](#lifecycle-actions)
+as the `args` parameter).
 ```javascript
 myFsm.finish(); // => 'final'
 bucket.add(10); // => 'full'
 ```
 The resulting state of the object is returned from invocations. In addition, _subscribers_
-are notified if the state changes (see below).
+are notified if the state changes.
 
 ## Subscribing to state changes
 
