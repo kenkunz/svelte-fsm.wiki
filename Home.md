@@ -32,10 +32,10 @@ const myFsm = fsm('initial', {
 
 ## Transitions
 
-As shown in the example above, a simple transition is defined by a key represending an _event_
+As shown in the example above, a simple transition is defined by a key representing an _event_
 that can be invoked on the FSM object, and a value indicating the state to be transitioned to. In
-addition, _action_ methods (see below) can optionally return a state value to be transitioned to.
-The following simple action-based transition is equivalent to the example above:
+addition, [action](#actions) methods can optionally return a state value to be transitioned to. The
+following simple action-based transition is equivalent to the example above:
 ```javascript
 const myFsm = fsm('initial', {
   initial: {
