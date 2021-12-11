@@ -165,6 +165,29 @@ bucket.add(10); // => 'full'
 The resulting state of the object is returned from invocations. In addition, _subscribers_
 are notified if the state changes (see below).
 
+## Subscribing to state changes
+
+**Svelte FSM** adheres to Svelte's [store contract](https://svelte.dev/docs#Store_contract). You
+can use this outside of Svelte components by calling `subscribe` with a callback (which returns an
+`unsubscribe` function).
+```javascript
+const unsub = bucket.subscribe(console.log);
+bucket.add(5); // [console] => 'notFull'
+bucket.add(5); // [console] => 'full'
+bucket.add(5); // [console] => 'overflowing'
+```
+Within a Svelte Component, you can use the `$` syntactic sugar to access the current value of the
+store. Svelte FSM does _not_ implement a `set` method, so you can't assign it directly. (This is
+intentional – finite state machines only change state based on the defined transitions and event
+invocations).
+```svelte
+<div class={$bucket}>
+  The bucket is {$bucket === 'notFull' ? 'not full' : $bucket}
+</div>
+<input type="number" bind:value>
+<button type="button" on:click={() => bucket.add(value)}>
+```
+
 ## Action method binding
 
 Action methods are called with the `this` keyword bound to the FSM object. This enables you to
@@ -200,26 +223,3 @@ bucket.add.debounce(2); // => Promise that resolves with 'overflowing'
 `debounce` invocations return a Promise that resolves with the resulting state if the invocation
 executes. Canceled invocations (due to a subsequent `debounce` call) never resolve. Calling
 `debounce(null)` cancels prior invocations without scheduling a new one, and resolves immediately.
-
-## Subscribing to state changes
-
-**Svelte FSM** adheres to Svelte's [store contract](https://svelte.dev/docs#Store_contract). You
-can use this outside of Svelte components by calling `subscribe` with a callback (which returns an
-`unsubscribe` function).
-```javascript
-const unsub = bucket.subscribe(console.log);
-bucket.add(5); // [console] => 'notFull'
-bucket.add(5); // [console] => 'full'
-bucket.add(5); // [console] => 'overflowing'
-```
-Within a Svelte Component, you can use the `$` syntactic sugar to access the current value of the
-store. Svelte FSM does _not_ implement a `set` method, so you can't assign it directly. (This is
-intentional – finite state machines only change state based on the defined transitions and event
-invocations).
-```svelte
-<div class={$bucket}>
-  The bucket is {$bucket === 'notFull' ? 'not full' : $bucket}
-</div>
-<input type="number" bind:value>
-<button type="button" on:click={() => bucket.add(value)}>
-```
