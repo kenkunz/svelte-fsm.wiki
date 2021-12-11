@@ -98,8 +98,8 @@ Lifecycle methods receive a single _lifecycle metadata_ argument with the follow
 {
   from: 'peviousState',  // the state prior to the transition.
   to: 'newState',        // the new state being transitioned to
-  event: 'eventName',    // the name of the invoked event that resulted in the transition
-  args: [ ... ]          // the arguments that were passed to the event
+  event: 'eventName',    // the name of the invoked event that triggered the transition
+  args: [ ... ]          // any arguments that were passed to the event
 }
 ```
 
