@@ -189,6 +189,8 @@ invocations).
 <button type="button" on:click={() => bucket.add(value)}>
 ```
 
+> **NOTE:** `subscribe` is a reserved word – it cannot be used for _transitions_, _actions_ or _event invocations_.
+
 ## Action method binding
 
 Action methods are called with the `this` keyword bound to the FSM object. This enables you to
@@ -215,7 +217,7 @@ expect `this` to reference the FSM object.
 ## Debounced invocation
 
 Events can be invoked with a delay by appending `.debounce` to any invocation. The first argument
-to `debounce` should be the wait time in milliseconds; subsequent arguemnts are forwarded to the
+to `debounce` should be the wait time in milliseconds; subsequent arguments are forwarded to the
 action. If `debounce` is called again before the timer has completed, the original timer is canceled
 and replaced with the new one (even if the delay time is different).
 ```javascript
